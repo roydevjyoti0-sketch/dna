@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3D0B13">
+
+    <title>Portfolio Gallery | DnA Photographix - Kolkata Wedding Photography &amp; Cinema</title>
+    <meta name="description" content="Explore the luxury wedding, pre-wedding, reception, engagement, anniversary, and event photography gallery by DnA Photographix in Kolkata.">
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans (Same as Main Page) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Theme Configuration (Exact Match with Main Page) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF6F0',
+                        parchment: '#F3ECE1',
+                        maroon: {
+                            DEFAULT: '#5B131E',
+                            dark: '#3D0B13',
+                            light: '#781D2B'
+                        },
+                        gold: {
+                            DEFAULT: '#C8A04B',
+                            light: '#DFBE74',
+                            dark: '#A67F30'
+                        },
+                        espresso: '#221815',
+                        taupe: '#6B5B53'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'luxury': '0 20px 50px -15px rgba(61, 11, 19, 0.12)',
+                        'gold-glow': '0 10px 35px -10px rgba(200, 160, 75, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #221815;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Frosted Liquid-Glass Navigation */
+        .glass-nav {
+            background: rgba(250, 246, 240, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(200, 160, 75, 0.25);
+        }
+
+        /* Gallery Card Hover & Zoom */
+        .gallery-item {
+            position: relative;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            cursor: pointer;
+            background: #3D0B13;
+            border: 1px solid rgba(200, 160, 75, 0.25);
+            box-shadow: 0 18px 40px -15px rgba(61, 11, 19, 0.14);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(200, 160, 75, 0.65);
+            box-shadow: 0 24px 50px -15px rgba(61, 11, 19, 0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: none;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(61, 11, 19, 0.82), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .overlay-icon {
+            color: #DFBE74;
+            font-size: 20px;
+            transform: translateY(10px);
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover .overlay-icon {
+            transform: translateY(0);
+        }
+
+        /* Lightbox Backdrop */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 8, 10, 0.93);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 86vh;
+            border-radius: 1rem;
+            border: 1px solid rgba(200, 160, 75, 0.35);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            transform: scale(0.94);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.25s ease;
+            user-select: none;
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8A04B;
+            border-radius: 9999px;
+        }
+
+        @media (max-width: 1024px) {
+            .lightbox-nav {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-maroon selection:text-ivory">
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left-aligned Brand -->
+                <a href="index.html" class="flex flex-col items-start focus:outline-none">
+                    <span class="font-serif text-xl sm:text-2xl tracking-[0.2em] font-semibold text-maroon-dark leading-none">DnA Photographix</span>
+                    <span class="text-[9px] tracking-[0.28em] uppercase text-gold-dark mt-1">8961152602</span>
+                </a>
+
+                <!-- Right-aligned Back & Book Now Buttons -->
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-parchment hover:bg-maroon text-maroon hover:text-ivory border border-gold/40 text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300">
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                        <span>Back</span>
+                    </a>
+                    <a href="https://wa.me/918961152602?text=Hi%20DNA%20Photographix%2C%20I%20viewed%20your%20gallery%20and%20would%20like%20to%20book%20wedding%20photography." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-maroon hover:bg-maroon-dark text-ivory text-xs uppercase tracking-[0.16em] font-medium border border-gold/50 shadow-gold-glow transition-all duration-300 hover:-translate-y-0.5">
+                        <span>Book Now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-28 sm:pt-32 pb-24">
+        <!-- ==================== PAGE HEADER ==================== -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-10 sm:mb-12">
+            <span class="text-xs uppercase tracking-[0.25em] text-gold-dark font-semibold">Curated Archive &bull; Kolkata</span>
+            <h1 class="font-serif text-4xl sm:text-6xl text-espresso font-medium mt-3 mb-4">
+                Our <span class="italic text-maroon">Gallery</span>
+            </h1>
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <div class="h-px w-12 bg-gold"></div>
+                <span class="w-2 h-2 rotate-45 bg-gold"></span>
+                <div class="h-px w-12 bg-gold"></div>
+            </div>
+            <p class="text-taupe text-sm sm:text-base max-w-xl mx-auto">
+                Creating not just images, but heirloom moments to cherish for a lifetime.
+            </p>
+        </section>
+
+        <!-- ==================== CATEGORY FILTER TABS (10 FOLDERS) ==================== -->
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 mb-12 flex flex-wrap justify-center gap-2.5 sm:gap-3" id="filter-buttons" aria-label="Gallery Categories">
+            <button type="button" class="filter-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-maroon text-ivory border border-maroon shadow-md" data-filter="wedding">Wedding</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="prewedding">Pre-Wedding</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="reception">Reception</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="engagement">Engagement</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="anniversary">Anniversary</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="annaprashan">Annaprashan</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="birthday">Birthday</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="poite">Poite</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="otherEvents">Other Events</button>
+            <button type="button" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all bg-parchment text-espresso hover:border-maroon border border-gold/30" data-filter="miscellaneous">Miscellaneous</button>
+        </nav>
+
+        <!-- ==================== GALLERY GRID ==================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6" id="gallery-container">
+                <!-- Images load dynamically based on active folder -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-maroon-dark text-ivory border-t border-gold/30 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/70">
+            <div>
+                <span class="font-serif text-lg tracking-[0.2em] font-semibold text-gold-light">DnA Photographix</span>
+                <span class="ml-2 text-ivory/60">&bull; Kolkata</span>
+            </div>
+            <p>&copy; <span id="current-year"></span> DnA Photographix. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX ==================== -->
+    <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Image Preview">
+        <button type="button" class="fixed top-5 right-5 z-[2010] w-11 h-11 rounded-full bg-ivory/10 hover:bg-gold text-ivory hover:text-maroon-dark border border-gold/40 flex items-center justify-center text-xl transition-all duration-300" id="lightbox-close" title="Close (Esc)" aria-label="Close">
+            &times;
+        </button>
+
+        <button type="button" class="lightbox-nav fixed left-6 top-1/2 -translate-y-1/2 z-[2010] w-12 h-12 rounded-full bg-ivory/10 hover:bg-gold text-ivory hover:text-maroon-dark border border-gold/40 flex items-center justify-center transition-all duration-300" id="lightbox-prev" title="Previous (Left Arrow)" aria-label="Previous">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <img src="" alt="DnA Photographix Full Screen Preview" id="lightbox-img" decoding="async">
+
+        <button type="button" class="lightbox-nav fixed right-6 top-1/2 -translate-y-1/2 z-[2010] w-12 h-12 rounded-full bg-ivory/10 hover:bg-gold text-ivory hover:text-maroon-dark border border-gold/40 flex items-center justify-center transition-all duration-300" id="lightbox-next" title="Next (Right Arrow)" aria-label="Next">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // Exact folder names from ./images/ & file prefixes
+            const portfolioData = {
+                wedding:       { folder: 'wedding',       prefix: 'wedding' },
+                prewedding:    { folder: 'prewedding',    prefix: 'prewedding' },
+                reception:     { folder: 'reception',     prefix: 'reception' },
+                engagement:    { folder: 'engagement',    prefix: 'engagement' },
+                anniversary:   { folder: 'anniversary',   prefix: 'anniversary' },
+                annaprashan:   { folder: 'annaprashan',   prefix: 'annaprashan' },
+                birthday:      { folder: 'birthday',      prefix: 'birthday' },
+                poite:         { folder: 'poite',         prefix: 'poite' },
+                otherEvents:   { folder: 'other events',  prefix: 'other events' },
+                miscellaneous: { folder: 'miscellaneous', prefix: 'miscellaneous' }
+            };
+
+            const galleryContainer = document.getElementById('gallery-container');
+            const MAX_IMAGES = 500;
+
+            function loadCategory(categoryKey) {
+                galleryContainer.innerHTML = '';
+                const data = portfolioData[categoryKey];
+                if (!data) return;
+
+                // Reverse loop loads newest images first; auto-handles both .jpg and .JPG
+                for (let i = MAX_IMAGES; i >= 1; i--) {
+                    const imagePath = `./images/${data.folder}/${data.prefix} (${i}).jpg`;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = `gallery-item ${categoryKey}`;
+                    itemDiv.setAttribute('data-category', categoryKey);
+
+                    itemDiv.innerHTML = `
+                        <img src="${imagePath}"
+                             alt="DnA Photographix ${data.folder} Photography in Kolkata ${i}"
+                             loading="lazy"
+                             decoding="async"
+                             onerror="if(!this.dataset.triedUpper){this.dataset.triedUpper='1';this.src=this.src.replace(/\\.jpg$/,'.JPG');}else{this.parentElement.remove();}">
+                        <div class="gallery-overlay">
+                            <i class="fa-solid fa-expand overlay-icon"></i>
+                        </div>
+                    `;
+
+                    galleryContainer.appendChild(itemDiv);
+                }
+            }
+
+            // Default active category: Wedding
+            loadCategory('wedding');
+
+            // Filter tab click handling
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('active')) return;
+
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-maroon', 'text-ivory', 'border-maroon', 'shadow-md');
+                        b.classList.add('bg-parchment', 'text-espresso', 'border-gold/30');
+                    });
+
+                    btn.classList.add('active', 'bg-maroon', 'text-ivory', 'border-maroon', 'shadow-md');
+                    btn.classList.remove('bg-parchment', 'text-espresso', 'border-gold/30');
+
+                    loadCategory(btn.getAttribute('data-filter'));
+                });
+            });
+
+            // Lightbox Logic
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const btnNext = document.getElementById('lightbox-next');
+            const btnPrev = document.getElementById('lightbox-prev');
+            let currentVisibleItems = [];
+            let currentIndex = 0;
+
+            galleryContainer.addEventListener('click', (e) => {
+                const item = e.target.closest('.gallery-item');
+                if (item) {
+                    currentVisibleItems = Array.from(galleryContainer.querySelectorAll('.gallery-item'));
+                    currentIndex = currentVisibleItems.indexOf(item);
+                    updateLightboxImage();
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+
+            function updateLightboxImage() {
+                if (currentVisibleItems.length === 0) return;
+                lightboxImg.style.opacity = '0';
+                setTimeout(() => {
+                    const imgSrc = currentVisibleItems[currentIndex].querySelector('img').src;
+                    lightboxImg.src = imgSrc;
+                    lightboxImg.style.opacity = '1';
+                }, 150);
+            }
+
+            function showNext(e) {
+                if (e) e.stopPropagation();
+                if (currentVisibleItems.length <= 1) return;
+                currentIndex = (currentIndex + 1) % currentVisibleItems.length;
+                updateLightboxImage();
+            }
+
+            function showPrev(e) {
+                if (e) e.stopPropagation();
+                if (currentVisibleItems.length <= 1) return;
+                currentIndex = (currentIndex - 1 + currentVisibleItems.length) % currentVisibleItems.length;
+                updateLightboxImage();
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                setTimeout(() => { lightboxImg.src = ''; }, 350);
+            }
+
+            btnNext.addEventListener('click', showNext);
+            btnPrev.addEventListener('click', showPrev);
+            lightboxClose.addEventListener('click', closeLightbox);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'ArrowRight') showNext();
+                else if (e.key === 'ArrowLeft') showPrev();
+                else if (e.key === 'Escape') closeLightbox();
+            });
+
+            // Mobile Touch Swipe Support
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            lightbox.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            lightbox.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                const swipeThreshold = 50;
+                if (touchEndX < touchStartX - swipeThreshold) showNext();
+                if (touchEndX > touchStartX + swipeThreshold) showPrev();
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
